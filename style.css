@@ -106,15 +106,15 @@ main {
 
 /* ========== HEADER ========== */
 
-header {
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+body > header {
+    background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
     color: white;
     padding: var(--spacing-2xl) var(--spacing-md);
     text-align: center;
     box-shadow: var(--shadow-md);
 }
 
-header h1 {
+body > header h1 {
     margin: 0;
     font-size: var(--font-size-3xl);
     color: white;
@@ -173,7 +173,6 @@ section {
     max-width: 1200px;
 }
 
-
 /* ========== FEATURES GRID ========== */
 
 .features-grid {
@@ -216,6 +215,11 @@ section {
     color: var(--color-primary);
 }
 
+.feature-card img {
+    max-width: 100%;
+    height: auto;
+}
+
 /* ========== FORMULARIO ========== */
 
 form {
@@ -239,9 +243,7 @@ label {
 }
 
 input[type="text"],
-
 input[type="email"],
-
 textarea {
     width: 100%;
     padding: var(--spacing-sm) var(--spacing-md);
@@ -255,7 +257,6 @@ textarea {
 }
 
 input:focus,
-
 textarea:focus {
     outline: none;
     border-color: var(--color-primary);
@@ -328,11 +329,13 @@ footer {
 }
 
 footer a {
-    color: var(--color-primary);
+    color: rgba(255, 255, 255, 0.899);
 }
 
 /* ========== RESPONSIVE ========== */
+
 @media (max-width: 640px) {
+
     h1 { font-size: var(--font-size-2xl); }
 
     h2 { font-size: var(--font-size-xl); }
@@ -371,4 +374,54 @@ footer a {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+/* ========== MEJORAS DE ACCESIBILIDAD (WCAG AA) ========== */
+
+body {
+    /* Aumentamos el contraste: gris más oscuro sobre blanco */
+    color: #111827;
+}
+
+a {
+    /* Azul más oscuro para mejor ratio de contraste */
+    color: #1e40af;
+    font-weight: 500;
+}
+
+/* FOCO VISIBLE: crítico para navegación por teclado */
+
+input:focus,
+textarea:focus,
+button:focus {
+    outline: 3px solid #1e40af;
+    outline-offset: 3px;
+}
+
+/* Estilos para los nuevos pies de foto */
+
+figcaption {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+    text-align: center;
+    margin-top: var(--spacing-sm);
+    font-style: italic;
+}
+/* ========== SKIP LINK - ACCESIBILIDAD ========== */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    background-color: #1e40af;
+    color: white;
+    padding: 12px 16px;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    top: 10px;
+    color: white;
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
 }
