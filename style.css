@@ -425,3 +425,20 @@ figcaption {
     outline: 3px solid #ffffff;
     outline-offset: 2px;
 }
+/* ========== DARK MODE (CON BUG) ========== */
+:root {
+ --color-dark-bg: #1f2937;
+ --color-dark-text: #f3f4f6;
+}
+@media (prefers-color-scheme: dark) {
+ body {
+ background-color: var(--color-dark-bg);
+ color: var(--color-dark-text);
+ }
+ nav a {
+ color: var(--color-dark-text);
+ /* ⚠️ BUG AQUÍ: el borde al hacer focus sigue siendo del color original
+(oscuro).
+ Resultado: borde oscuro sobre fondo oscuro = INVISIBLE. */
+ }
+}
